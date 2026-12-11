@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { SLOTS } from '../src/lib/slots';
+import { SLOTS } from '../src/lib/slots.js';
 
 const MAX_CHARS = 4000;
 const MODEL = process.env.MODEL ?? 'gemini-2.5-flash';

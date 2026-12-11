@@ -41,7 +41,7 @@ export default function App() {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ text }),
       });
-      const data = await r.json();
+      const data = await r.json().catch(() => ({ error: 'The server had a problem. Try again.' }));
       if (!r.ok) throw new Error(data.error ?? 'Something went wrong.');
       const rev = buildReview(text, data.items as ProposedItem[]);
       setReview(rev);
