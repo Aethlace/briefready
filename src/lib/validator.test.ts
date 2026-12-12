@@ -5,6 +5,10 @@ const text = 'Build a modern website quickly';
 const get = (r: ReturnType<typeof buildReview>, id: string) => r.items.find((i) => i.slotId === id)!;
 
 describe('buildReview', () => {
+  it('hides website slots for non-website requests', () => {
+  const r = buildReview(text, [], 'ongoing_role');
+  expect(r.items.some((i) => i.slotId === 'pages')).toBe(false);
+});
   it('keeps a verbatim confirmed quote and locates it', () => {
     const r = buildReview(text, [{ slotId: 'deliverable', label: 'confirmed', quote: 'website' }]);
     expect(get(r, 'deliverable')).toMatchObject({ label: 'confirmed', start: 15, end: 22 });

@@ -1,5 +1,6 @@
 export type Label = 'confirmed' | 'unclear' | 'missing';
 export type Impact = 'blocks_quote' | 'blocks_start' | 'shapes_scope' | 'deferrable';
+export type ProjectType = 'website' | 'other_project' | 'ongoing_role';
 
 export interface SlotDef {
   id: string;
@@ -42,4 +43,5 @@ export interface Review {
   items: ReviewItem[];
   gates: { quotable: Gate; startable: Gate };
   questions: Question[];
+  projectType: ProjectType;
 }

@@ -1,5 +1,5 @@
-import { IMPACT_ORDER, SLOTS, VAGUE_TERMS } from './slots';
-import type { Gate, Impact, ProposedItem, Question, Review, ReviewItem } from './types';
+import { IMPACT_ORDER, PROJECT_TYPES, SLOTS, slotsFor, VAGUE_TERMS } from './slots';
+import type { Gate, Impact, ProjectType, ProposedItem, Question, Review, ReviewItem } from './types';
 
 export const MAX_QUESTIONS = 7;
 
@@ -37,13 +37,17 @@ function verifyItem(original: string, p: ProposedItem): ReviewItem {
   return { ...base, label: p.label, quote, ...hit };
 }
 
-export function buildReview(original: string, proposed: ProposedItem[]): Review {
+export function buildReview(original: string, proposed: ProposedItem[], rawType?: string): Review {
+  const projectType: ProjectType =
+    rawType === undefined ? 'website'
+    : PROJECT_TYPES.includes(rawType as ProjectType) ? (rawType as ProjectType) : 'other_project';
+  const active = slotsFor(projectType);
   const bySlot = new Map<string, ProposedItem>();
   for (const p of proposed) {
-    if (p && SLOTS.some((s) => s.id === p.slotId) && !bySlot.has(p.slotId)) bySlot.set(p.slotId, p);
+    if (p && active.some((s) => s.id === p.slotId) && !bySlot.has(p.slotId)) bySlot.set(p.slotId, p);
   }
   // One item per slot, always. A slot the model skipped is Missing.
-  const items = SLOTS.map((s) => {
+  const items = active.map((s) => {
     const p = bySlot.get(s.id);
     return p ? verifyItem(original, p) : empty(s.id);
   });
@@ -62,5 +66,5 @@ export function buildReview(original: string, proposed: ProposedItem[]): Review 
       return { slotId: i.slotId, text, impact: slot.impact };
     });
 
-  return { items, gates: { quotable: gate(open('blocks_quote')), startable: gate(open('blocks_start')) }, questions };
+  return { items, projectType, gates: { quotable: gate(open('blocks_quote')), startable: gate(open('blocks_start')) }, questions };
 }

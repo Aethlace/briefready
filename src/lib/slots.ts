@@ -1,4 +1,4 @@
-import type { Impact, SlotDef } from './types';
+import type { Impact, ProjectType, SlotDef } from './types';
 
 // Hand-written decision slots. Edit freely: this file IS the "how much detail is enough" rule.
 export const SLOTS: SlotDef[] = [
@@ -29,3 +29,7 @@ export const VAGUE_TERMS = [
 
 // Question order: ask what blocks a quote first, deferrable never gets asked.
 export const IMPACT_ORDER: Impact[] = ['blocks_quote', 'blocks_start', 'shapes_scope'];
+export const PROJECT_TYPES: ProjectType[] = ['website', 'other_project', 'ongoing_role'];
+// Website slots only apply to website projects.
+export const slotsFor = (type: ProjectType): SlotDef[] =>
+  type === 'website' ? SLOTS : SLOTS.filter((s) => s.group === 'universal');

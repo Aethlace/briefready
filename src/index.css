@@ -41,3 +41,4 @@ button:disabled{opacity:.5;cursor:default}
 .empty{color:var(--muted);max-width:52ch}
 .error{color:var(--miss);margin-top:10px}
 footer{margin-top:20px;font-size:13px;color:var(--muted);max-width:90ch}
+.notice{background:#FFF6E5;border:1px solid #E5C98A;border-left-width:5px;border-radius:6px;padding:10px 12px;font-size:14px;margin:0 0 12px}

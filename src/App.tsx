@@ -43,7 +43,7 @@ export default function App() {
       });
       const data = await r.json().catch(() => ({ error: 'The server had a problem. Try again.' }));
       if (!r.ok) throw new Error(data.error ?? 'Something went wrong.');
-      const rev = buildReview(text, data.items as ProposedItem[]);
+      const rev = buildReview(text, data.items as ProposedItem[], data.projectType);
       setReview(rev);
       setBrief(buildBrief(rev));
       setMessage(buildMessage(rev));
@@ -163,7 +163,16 @@ export default function App() {
                   </button>
                 ))}
               </div>
-
+              {review.projectType === 'ongoing_role' && (
+              <p className="notice" role="note">
+              This looks like an ongoing role, not a one-off project. BriefReady is built for one-off projects, so questions such as deadline and definition of done may not fit.
+             </p>
+)}
+{review.projectType === 'other_project' && (
+  <p className="notice" role="note">
+    Website-specific questions are hidden because this doesn’t look like a website project.
+  </p>
+)}
               {tab === 'review' && (
                 <>
                   <div className="gates">{gate('Quotable', review.gates.quotable)}{gate('Startable', review.gates.startable)}</div>
