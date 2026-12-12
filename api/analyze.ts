@@ -38,7 +38,10 @@ ${slotList}`;
     }),
   },
 );
-    if (!r.ok) return res.status(502).json({ error: 'The model request failed.' });
+    if (!r.ok) {
+  console.error('Gemini error', r.status, await r.text());
+  return res.status(502).json({ error: `The model request failed (${r.status}).` });
+}
     const data = await r.json();
     const raw: string = data.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
     const parsed = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
