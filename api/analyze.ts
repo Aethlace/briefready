@@ -2,7 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { SLOTS } from '../src/lib/slots.js';
 
 const MAX_CHARS = 4000;
-const MODEL = process.env.MODEL ?? 'gemini-2.5-flash';
+const MODEL = process.env.MODEL ?? 'gemini-3.6-flash';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
