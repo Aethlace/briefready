@@ -19,6 +19,7 @@ For EVERY slot below return exactly one item with a label:
 - "missing": not mentioned at all.
 "quote" must be copied character-for-character from the request (the shortest phrase that supports the label), or null when missing. Never paraphrase. When unsure, pick the weaker label.
 Return ONLY JSON, no prose: {"items":[{"slotId":"...","label":"confirmed|unclear|missing","quote":"..."|null,"note":"max 12 words"}]}
+Quote only the smallest phrase that settles the slot. Leave out style adjectives such as "modern" or "clean" unless the slot is style direction (for the deliverable, quote "website", not "a modern website for my bakery").
 Slots:
 ${slotList}`;
 
