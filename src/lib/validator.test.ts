@@ -9,6 +9,14 @@ describe('buildReview', () => {
   const r = buildReview(text, [], 'ongoing_role');
   expect(r.items.some((i) => i.slotId === 'pages')).toBe(false);
 });
+it('does not let one phrase settle two slots', () => {
+  const r = buildReview('Find creators for our niche', [
+    { slotId: 'goal', label: 'confirmed', quote: 'Find creators' },
+    { slotId: 'audience', label: 'confirmed', quote: 'creators for our niche' },
+  ], 'other_project');
+  expect(get(r, 'goal').label).toBe('confirmed');
+  expect(get(r, 'audience').label).toBe('unclear');
+});
   it('keeps a verbatim confirmed quote and locates it', () => {
     const r = buildReview(text, [{ slotId: 'deliverable', label: 'confirmed', quote: 'website' }]);
     expect(get(r, 'deliverable')).toMatchObject({ label: 'confirmed', start: 15, end: 22 });

@@ -51,7 +51,16 @@ export function buildReview(original: string, proposed: ProposedItem[], rawType?
     const p = bySlot.get(s.id);
     return p ? verifyItem(original, p) : empty(s.id);
   });
-
+// One phrase cannot settle two different decisions.
+const used: ReviewItem[] = [];
+for (const it of items) {
+  if (it.label !== 'confirmed' || it.start === null || it.end === null) continue;
+  const clash = used.find((u) => it.start! < u.end! && u.start! < it.end!);
+  if (clash) {
+    it.label = 'unclear';
+    it.demotedReason = `Shares its quote with ${SLOTS.find((s) => s.id === clash.slotId)?.label}, so it is not settled separately.`;
+  } else used.push(it);
+}
   const impactOf = (id: string): Impact => SLOTS.find((s) => s.id === id)!.impact;
   const open = (impact: Impact) => items.filter((i) => i.label !== 'confirmed' && impactOf(i.slotId) === impact).map((i) => i.slotId);
   const gate = (blockers: string[]): Gate => ({ clear: blockers.length === 0, blockers });
