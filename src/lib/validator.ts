@@ -55,7 +55,11 @@ export function buildReview(original: string, proposed: ProposedItem[], rawType?
 const used: ReviewItem[] = [];
 for (const it of items) {
   if (it.label !== 'confirmed' || it.start === null || it.end === null) continue;
-  const clash = used.find((u) => it.start! < u.end! && u.start! < it.end!);
+  const clash = used.find((u) => {
+  const overlap = Math.min(it.end!, u.end!) - Math.max(it.start!, u.start!);
+  const longer = Math.max(it.end! - it.start!, u.end! - u.start!);
+  return overlap > 0 && overlap / longer >= 0.6;
+});
   if (clash) {
     it.label = 'unclear';
     it.demotedReason = `Shares its quote with ${SLOTS.find((s) => s.id === clash.slotId)?.label}, so it is not settled separately.`;

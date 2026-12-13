@@ -10,12 +10,23 @@ describe('buildReview', () => {
   expect(r.items.some((i) => i.slotId === 'pages')).toBe(false);
 });
 it('does not let one phrase settle two slots', () => {
-  const r = buildReview('Find creators for our niche', [
-    { slotId: 'goal', label: 'confirmed', quote: 'Find creators' },
-    { slotId: 'audience', label: 'confirmed', quote: 'creators for our niche' },
+  const t = 'Find creators for our niche in instagram';
+  const r = buildReview(t, [
+    { slotId: 'goal', label: 'confirmed', quote: 'Find creators for our niche in instagram' },
+    { slotId: 'audience', label: 'confirmed', quote: 'creators for our niche in instagram' },
   ], 'other_project');
   expect(get(r, 'goal').label).toBe('confirmed');
   expect(get(r, 'audience').label).toBe('unclear');
+});
+
+it('allows a short quote inside a longer one when slots differ', () => {
+  const t = 'We need a 5-page website: Home, Services and Contact';
+  const r = buildReview(t, [
+    { slotId: 'deliverable', label: 'confirmed', quote: 'website' },
+    { slotId: 'pages', label: 'confirmed', quote: '5-page website: Home, Services and Contact' },
+  ], 'website');
+  expect(get(r, 'deliverable').label).toBe('confirmed');
+  expect(get(r, 'pages').label).toBe('confirmed');
 });
   it('keeps a verbatim confirmed quote and locates it', () => {
     const r = buildReview(text, [{ slotId: 'deliverable', label: 'confirmed', quote: 'website' }]);
