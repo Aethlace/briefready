@@ -59,11 +59,14 @@ export default function App() {
     setLoading(true);
     setError('');
     setReview(null);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 40000);
     try {
       const r = await fetch('/api/analyze', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ text }),
+        signal: ctrl.signal,
       });
       const data = await r.json().catch(() => ({ error: 'The server had a problem. Try again.' }));
       if (!r.ok) throw new Error(data.error ?? 'Something went wrong.');
@@ -76,8 +79,13 @@ export default function App() {
       setTab('review');
       setActive(null);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Something went wrong.');
+      setError(
+        e instanceof DOMException && e.name === 'AbortError'
+          ? 'This is taking too long. Please try again in a moment.'
+          : e instanceof Error ? e.message : 'Something went wrong.',
+      );
     } finally {
+      clearTimeout(timer);
       setLoading(false);
     }
   }

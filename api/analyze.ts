@@ -35,7 +35,8 @@ ${slotList}`;
   });
   const url = (m: string) => `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`;
   // Two tries on the main model, then one on the fallback (if you set one).
-  const models = [MODEL, MODEL, process.env.FALLBACK_MODEL ?? MODEL];
+  const fb = process.env.FALLBACK_MODEL ?? MODEL;
+const models = [MODEL, fb, fb];
 
   let r: Response | undefined;
   for (const m of models) {
@@ -49,8 +50,8 @@ ${slotList}`;
     } catch {
       r = undefined;
     }
-    // Stop on success, or on an error retrying cannot fix (bad key, bad model name).
-    if (r && (r.ok || ![429, 500, 503, 504].includes(r.status))) break;
+    // Stop on success, or on an error retrying cannot fix (bad key). Busy or retired models fall through to the next attempt.
+    if (r && (r.ok || ![404, 429, 500, 503, 504].includes(r.status))) break;
     await new Promise((resolve) => setTimeout(resolve, 1000));
   }
   if (!r || !r.ok) {
