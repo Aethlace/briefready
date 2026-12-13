@@ -3,11 +3,11 @@ import type { Impact, ProjectType, SlotDef } from './types';
 // Hand-written decision slots. Edit freely: this file IS the "how much detail is enough" rule.
 export const SLOTS: SlotDef[] = [
   // Universal
-  { id: 'deliverable', label: 'Deliverable', group: 'universal', impact: 'blocks_quote', question: 'Who will provide any material or access needed to start, and by when?' },
+  { id: 'deliverable', label: 'Deliverable', group: 'universal', impact: 'blocks_quote', question: 'What exactly should be delivered at the end?' },
   { id: 'deadline', label: 'Deadline', group: 'universal', impact: 'blocks_quote', question: 'What is the date you need this by, and is it fixed or flexible?' },
   { id: 'budget', label: 'Budget', group: 'universal', impact: 'blocks_quote', question: 'What budget range do you have in mind?' },
   { id: 'done', label: 'Definition of done', group: 'universal', impact: 'blocks_quote', question: 'How will we know the project is finished and successful?' },
-  { id: 'content_owner', label: 'Content owner', group: 'universal', impact: 'blocks_start', question: 'Who will provide the text, images and logo, and by when?' },
+  { id: 'content_owner', label: 'Content owner', group: 'universal', impact: 'blocks_start', question: 'Who will provide any material or access needed to start, and by when?' },
   { id: 'approver', label: 'Approver', group: 'universal', impact: 'blocks_start', question: 'Who gives the final approval on your side?' },
   { id: 'goal', label: 'Goal', group: 'universal', impact: 'shapes_scope', question: 'What should this achieve for your business?' },
   { id: 'audience', label: 'Audience', group: 'universal', impact: 'shapes_scope', question: 'Who is it for?' },
